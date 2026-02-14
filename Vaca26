@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vacation Countdown - London, Paris & Rome</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transition: background-image 1s ease-in-out;
+    }
+
+    .overlay {
+        background: rgba(0,0,0,0.55);
+        padding: 40px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+    }
+
+    #countdown {
+        font-size: 2rem;
+    }
+
+    .cities {
+        margin-top: 15px;
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+</style>
+</head>
+<body>
+
+<div class="overlay">
+    <h1>Vacation Countdown</h1>
+    <div id="countdown"></div>
+    <div class="cities">London • Paris • Rome</div>
+</div>
+
+<script>
+    // Set vacation date
+    const vacationDate = new Date("May 3, 2026 00:00:00").getTime();
+
+    // Background images (free Unsplash images)
+    const backgrounds = [
+        "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=1600&q=80", // London
+        "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80", // Paris
+        "https://images.unsplash.com/photo-1526481280690-7c0b44b35a89?auto=format&fit=crop&w=1600&q=80"  // Rome
+    ];
+
+    let bgIndex = 0;
+
+    function changeBackground() {
+        document.body.style.backgroundImage = `url('${backgrounds[bgIndex]}')`;
+        bgIndex = (bgIndex + 1) % backgrounds.length;
+    }
+
+    // Change background every 8 seconds
+    changeBackground();
+    setInterval(changeBackground, 8000);
+
+    // Countdown function
+    const countdownFunction = setInterval(function() {
+
+        const now = new Date().getTime();
+        const distance = vacationDate - now;
+
+        if (distance < 0) {
+            clearInterval(countdownFunction);
+            document.getElementById("countdown").innerHTML = "Your Vacation Has Started! ✈️";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+
+    }, 1000);
+</script>
+
+</body>
+</html>
+
